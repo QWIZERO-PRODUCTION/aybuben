@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Այբուբեն</title>
+<style>
+:root{--bg:#0b0b0d;--tx:#f3efe4;--y:#ffd21f;--gold:#c9a24a;--rd:#c8453d;--gl:rgba(255,255,255,.06);--bd:rgba(255,255,255,.14);--af:"Noto Sans Armenian","Sylfaen","Segoe UI",sans-serif;--ui:"Bahnschrift","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:16px/1.5 var(--ui);color:var(--tx);background:radial-gradient(900px 520px at 76% 32%,#2e2508 0,transparent 62%),repeating-linear-gradient(45deg,#0f0f12 0 3px,#0b0b0d 3px 6px);display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:4px;padding:16px 48px;z-index:3}
+header img{height:46px;margin-right:26px;filter:drop-shadow(0 0 12px #ffd21f66)}
+.nv{background:none;border:0;color:#bdb8a8;padding:8px 18px;font:inherit;font-size:1.05rem;cursor:pointer;position:relative;transition:.2s}
+.nv:hover,.nv.on{color:#fff}.nv.on::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:2px;background:var(--y);box-shadow:0 0 10px var(--y);animation:grow .35s both}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.fl{margin-left:auto;border:1px solid var(--bd);padding:6px 18px;border-radius:99px;background:var(--gl);backdrop-filter:blur(8px)}
+main{flex:1;overflow:auto;padding:0 48px 36px}
+#v{animation:in .4s both}
+.hero{position:relative;min-height:480px;display:flex;flex-direction:column;justify-content:center;padding-bottom:56px}
+.ghosts{position:absolute;right:-20px;top:0;bottom:30px;width:64%;display:flex;flex-direction:column;justify-content:space-between;font:400 5.6rem/1 var(--af);color:transparent;-webkit-text-stroke:1px #ffffff30;pointer-events:none;overflow:hidden}
+.ghosts div{transform:scaleX(.55);transform-origin:right;white-space:nowrap;text-align:right;letter-spacing:.05em}
+.gl{position:absolute;right:11%;top:50%;font:300 24rem/1 var(--af);color:#fffbe0;text-shadow:0 0 28px #ffd21f,0 0 100px #ffd21fb0;transform:translateY(-52%) scaleX(.6);animation:glow 3s infinite alternate,flip .9s both}
+.orb{position:absolute;border-radius:50%;background:linear-gradient(135deg,#ffffff22,#ffffff04);border:1px solid #ffffff24;backdrop-filter:blur(10px);animation:float 9s infinite alternate ease-in-out}
+.o1{width:270px;height:270px;right:3%;top:0}.o2{width:190px;height:190px;right:36%;bottom:0;animation-delay:-4s}
+.hl{position:relative;z-index:2;max-width:560px}
+.lab{color:#cfc9b6;margin-bottom:6px}
+h1{font:900 5.4rem/1.05 var(--af);transform:scaleX(.8);transform-origin:left;white-space:nowrap;margin-bottom:10px}
+h1 b{color:#fff;text-shadow:0 0 26px var(--y),0 0 60px var(--y)}
+.sub{max-width:440px;color:#d8d3c2;margin-bottom:28px}
+.go{display:flex;align-items:center;gap:18px;background:none;border:0;color:#fff;font:inherit;font-size:1.2rem;cursor:pointer}
+.go i{width:66px;height:66px;border-radius:50%;border:1px solid #ffffff55;background:var(--gl);backdrop-filter:blur(8px);display:grid;place-items:center;font-style:normal;font-size:1.6rem;transition:.25s}
+.go:hover i{background:var(--y);color:#111;box-shadow:0 0 34px var(--y);transform:translateX(6px)}
+.plan{margin-top:14px;color:#bdb8a8;font-size:.95rem}
+.sl{position:absolute;left:0;bottom:8px;display:flex;align-items:center;gap:14px;color:#cfc9b6}
+.sl em{width:190px;height:2px;background:#ffffff33;display:block}.sl em i{display:block;height:100%;background:var(--y);box-shadow:0 0 10px var(--y);transition:width 1s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:8px 0 22px}
+.stat,.panel{background:var(--gl);border:1px solid var(--bd);border-radius:18px;padding:18px 22px;backdrop-filter:blur(10px)}
+.stat b{display:block;font:700 2.5rem/1.1 var(--ui);color:var(--y);text-shadow:0 0 18px #ffd21f66}.stat span{color:#bdb8a8;font-size:.92rem}
+.stat.rg{display:flex;align-items:center;gap:16px}.ring{position:relative;width:84px;height:84px;flex:none}.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}.ring .r0{stroke:#ffffff22}.ring .r1{stroke:var(--y);stroke-dasharray:276.5;transition:stroke-dashoffset 1s;filter:drop-shadow(0 0 6px var(--y))}
+.ring div{position:absolute;inset:0;display:grid;place-items:center;font-weight:700}
+.btn{background:var(--y);color:#111;border:0;border-radius:99px;padding:14px 34px;font:700 1.05rem var(--ui);cursor:pointer;transition:.2s;box-shadow:0 0 24px #ffd21f55}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 38px #ffd21f99}
+.ghost{background:var(--gl);border:1px solid var(--bd);color:var(--tx);border-radius:99px;padding:8px 18px;font:inherit;cursor:pointer;transition:.2s}.ghost:hover{border-color:var(--y)}
+h2{font:700 2.4rem var(--ui);margin:10px 0 18px}h3{font:600 1.1rem var(--ui);margin-bottom:12px;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.tile{background:var(--gl);border:1px solid var(--bd);border-radius:16px;padding:12px 0;cursor:pointer;font-family:var(--af);color:#ffffff55;display:flex;flex-direction:column;align-items:center;animation:pop .5s both;animation-delay:calc(var(--i)*25ms);transition:.2s}
+.tile span{font-size:2.7rem;font-weight:700;line-height:1.1}.tile small{font-size:1.2rem}
+.tile:hover{transform:translateY(-4px);border-color:var(--y)}.tile.lr{color:var(--gold);border-color:var(--gold)}.tile.ok{color:#fffbe0;border-color:var(--y);box-shadow:0 0 20px #ffd21f44;text-shadow:0 0 14px var(--y)}
+.legend,.note{color:#bdb8a8;font-size:.92rem;margin:0 0 16px}
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:860px}
+.pr button{background:var(--gl);border:1px solid var(--bd);border-radius:18px;color:var(--tx);padding:28px 20px;text-align:left;font:inherit;cursor:pointer;transition:.25s}
+.pr button:hover{border-color:var(--y);box-shadow:0 0 30px #ffd21f33;transform:translateY(-4px)}.pr b{display:block;font-size:1.25rem;margin-bottom:6px;color:var(--y)}
+.panel{margin-bottom:16px}
+.bars{display:flex;gap:8px;align-items:flex-end;height:130px;border-bottom:1px solid var(--bd)}
+.bc{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}.bc i{width:100%;background:#ffffff30;border-radius:6px 6px 0 0;animation:rise .8s both}.bc i.full{background:var(--y);box-shadow:0 0 14px var(--y)}.bc span{font-size:.75rem;color:#bdb8a8;position:relative;top:20px;height:0}
+.bars+.note{margin-top:28px}
+.seg{display:flex;height:16px;border-radius:99px;overflow:hidden;margin-bottom:10px}.seg i{display:block}
+.hard{display:flex;gap:10px;flex-wrap:wrap}.hard span{font:700 2rem var(--af);border:1px solid var(--rd);border-radius:14px;padding:4px 16px;color:#ffb4ac}.hard small{font:600 .9rem var(--ui);margin-left:8px}
+.panel label{display:flex;gap:12px;align-items:center;margin-bottom:12px}input[type=checkbox]{accent-color:var(--y);width:18px;height:18px}
+input[type=time]{background:var(--gl);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:6px 10px;font:inherit;color-scheme:dark}
+.sess{max-width:780px;margin:0 auto}.top{display:flex;gap:16px;align-items:center;margin-bottom:26px}
+.bar{flex:1;height:6px;background:#ffffff22;border-radius:9px}.bar i{display:block;height:100%;background:var(--y);box-shadow:0 0 10px var(--y);border-radius:9px;transition:width .4s}
+.q{text-align:center}.q p{margin-bottom:6px;color:#d8d3c2}
+.qb{font:700 7rem/1.1 var(--af);color:#fffbe0;text-shadow:0 0 24px #ffd21f99;margin:10px 0 26px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:flip .5s both}
+.qb small{font:500 1.2rem var(--ui);color:#d8d3c2;text-shadow:none}.em{font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif;font-size:5.5rem;text-shadow:none}.qb .snd{font-size:4rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.o{background:var(--gl);border:1px solid var(--bd);border-radius:18px;padding:16px;font:700 1.6rem var(--af);cursor:pointer;transition:.18s;min-height:78px;color:var(--tx);backdrop-filter:blur(8px)}
+.o .af{font-size:2.4rem}.o .em{font-size:2.6rem}.o:hover:not(:disabled){border-color:var(--y);background:#ffd21f14}
+.o.ok{background:var(--y);color:#111;border-color:var(--y);box-shadow:0 0 30px var(--y);animation:pulse .5s}.o.bad{background:var(--rd);border-color:var(--rd);animation:shake .4s}
+.fb{margin-top:22px;animation:in .3s both}.fb p{margin-bottom:14px;font-size:1.1rem}
+u{text-decoration:none;color:var(--y)}
+.card{text-align:center}.card .big{font:300 12rem/1 var(--af);color:#fffbe0;text-shadow:0 0 26px #ffd21f,0 0 80px #ffd21f99;transform:scaleX(.7);animation:flip .7s both}
+.card .big small{font-size:6rem;margin-left:.1em;color:var(--gold);text-shadow:none}
+.card .snd{font:700 1.8rem var(--af);margin:6px 0}.card em{display:block;font:400 .95rem var(--ui);color:#bdb8a8}
+.wd{display:flex;gap:18px;justify-content:center;align-items:center;margin:20px 0}.wd b{font:700 2.8rem var(--af)}
+.note{max-width:480px}.card .note{margin:0 auto 14px}
+.ov{position:fixed;inset:0;background:#000000c0;backdrop-filter:blur(8px);display:grid;place-items:center;z-index:9;animation:in .2s both}
+.ov>div{background:#141417;border:1px solid var(--bd);border-radius:24px;padding:26px 48px;max-width:580px}
+.toast{position:fixed;bottom:26px;right:26px;background:var(--y);color:#111;font-weight:700;border-radius:14px;padding:14px 22px;z-index:9;animation:in .4s both;box-shadow:0 0 30px #ffd21f88}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}@keyframes pop{from{opacity:0;transform:scale(.8)}}@keyframes grow{from{transform:scaleX(0)}}
+@keyframes flip{from{opacity:0;transform:translateY(-52%) rotateY(80deg) scaleX(.6)}}@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}@keyframes rise{from{height:0}}
+@keyframes glow{to{text-shadow:0 0 44px #ffd21f,0 0 140px #ffd21fd0}}@keyframes float{to{transform:translate(-18px,22px)}}
+.qb,.card .big{animation-name:flip2}@keyframes flip2{from{opacity:0;transform:rotateY(80deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:1000px){.gl{font-size:14rem}.ghosts{display:none}h1{font-size:3.6rem}.stats{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><img src="assets/logo.png" alt="Aybuben"><button class="nv on" data-v="today">Сегодня</button><button class="nv" data-v="abc">Алфавит</button><button class="nv" data-v="prac">Практика</button><button class="nv" data-v="prog">Прогресс</button><div class="fl" id="fl"></div></header>
+<main><div id="v"></div></main>
+<script>
+const L=[['Ա','ա','а','աստղ','звезда','⭐'],['Բ','բ','б','բալ','вишня','🍒'],['Գ','գ','г','գայլ','волк','🐺'],['Դ','դ','д','դուռ','дверь','🚪'],['Ե','ե','е / йе','եղնիկ','олень','🦌'],['Զ','զ','з','զանգ','колокол','🔔'],['Է','է','э','էջ','страница','📄'],['Ը','ը','ы (краткий)','ընկեր','друг','🤝'],['Թ','թ','тʰ','թռչուն','птица','🐦'],['Ժ','ժ','ж','ժամացույց','часы','⏰'],['Ի','ի','и','ինքնաթիռ','самолёт','✈️'],['Լ','լ','л','լուսին','луна','🌙'],['Խ','խ','х','խնձոր','яблоко','🍎'],['Ծ','ծ','ц','ծառ','дерево','🌳'],['Կ','կ','к','կատու','кошка','🐱'],['Հ','հ','h (выдох)','հաց','хлеб','🍞'],['Ձ','ձ','дз','ձու','яйцо','🥚'],['Ղ','ղ','гх','ղեկ','руль (авто)','🚗'],['Ճ','ճ','ч','ճագար','кролик','🐰'],['Մ','մ','м','մուկ','мышь','🐭'],['Յ','յ','й','յոթ','семь','7️⃣'],['Ն','ն','н','նավ','корабль','🚢'],['Շ','շ','ш','շուն','собака','🐶'],['Ո','ո','во / о','ոչխար','овца','🐑'],['Չ','չ','чʰ','չամիչ','изюм','🍇'],['Պ','պ','п','պանիր','сыр','🧀'],['Ջ','ջ','дж','ջուր','вода','💧'],['Ռ','ռ','рр','ռադիո','радио','📻'],['Ս','ս','с','սունկ','гриб','🍄'],['Վ','վ','в','վարդ','роза','🌹'],['Տ','տ','т','տուն','дом','🏠'],['Ր','ր','р (мягкий)','րոպե','минута','⏱️'],['Ց','ց','цʰ','ցուլ','бык','🐂'],['Ւ','ւ','в / у','ուղտ','верблюд','🐪'],['Փ','փ','пʰ','փիղ','слон','🐘'],['Ք','ք','кʰ','քաղաք','город','🏙️'],['Օ','օ','о','օձ','змея','🐍'],['Ֆ','ֆ','ф','ֆուտբոլ','футбол','⚽']];
+const NY='2027-01-01',GOAL=900,INT=[0,1,2,4,7,14],$=s=>document.querySelector(s);
+const iso=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const D=s=>new Date(s+'T12:00:00'),addDays=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},diff=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+let S=null;try{S=JSON.parse(localStorage.getItem('aybuben')||'null')}catch(e){}
+S=S||{p:{},log:{}};S.cfg=Object.assign({on:false,time:'19:00',auto:false},S.cfg);const sync=()=>{try{window.api&&api.sync({on:S.cfg.on,time:S.cfg.time,date:iso(),done:td().sec>=GOAL,streak:streak()})}catch(e){}};const save=()=>{try{localStorage.setItem('aybuben',JSON.stringify(S))}catch(e){}sync()};
+const intro=()=>Object.keys(S.p).map(Number);
+const td=()=>{const t=iso();return S.log[t]||(S.log[t]={sec:0,nd:0})};
+function quota(){const l=td();if(l.q==null){const rem=38-intro().length,dl=Math.max(1,diff(iso(),NY)-12);l.q=Math.min(rem,Math.ceil(rem/dl))}return l.q}
+function streak(){let n=0,d=iso();if((S.log[d]?.sec||0)<GOAL)d=addDays(d,-1);while((S.log[d]?.sec||0)>=GOAL){n++;d=addDays(d,-1)}return n}
+let R=null,view='today';
+document.querySelectorAll('.nv').forEach(b=>b.onclick=()=>{if(R)stop(true);go(b.dataset.v)});
+function go(v){view=v;R=null;$('#fl').textContent='🔥 '+streak()+' дн. подряд';document.querySelectorAll('.nv').forEach(b=>b.classList.toggle('on',b.dataset.v==v));const e=$('#v');e.style.animation='none';e.offsetWidth;e.style.animation='';
+ e.innerHTML=v=='today'?vToday():v=='abc'?vAbc():v=='prog'?vProg():vPrac()}
+function vToday(){const l=td(),left=Math.max(0,quota()-l.nd),t=iso(),P=intro(),due=Math.min(10,P.filter(i=>S.p[i].d<=t).length),learned=P.filter(i=>S.p[i].b>=3).length,nx=[...Array(38).keys()].find(i=>!(i in S.p)),hl=nx!=null&&left?nx:(P.length?P[P.length-1]:0),dl=Math.max(0,diff(t,NY)),off=276.5*(1-Math.min(1,l.sec/GOAL));
+ return `<section class="hero"><div class="ghosts">${Array(5).fill('<div>ԱՅԲՈՒԲԵՆ</div>').join('')}</div><div class="orb o1"></div><div class="orb o2"></div><div class="gl">${L[hl][0]}</div>
+<div class="hl"><p class="lab">Армянский алфавит за 15 минут в день</p><h1><b>Ա</b>ՅԲՈՒԲԵՆ</h1><p class="sub">Буква, картинка, слово — и повторение ровно тогда, когда вы начинаете забывать. До Нового года ${dl} дн.</p>
+<button class="go" onclick="start('day')"><i>→</i>${l.sec?'Продолжить занятие':'Начать занятие'}</button><p class="plan">Сегодня: повторить ${due}, новых букв ${left}</p></div>
+<div class="sl"><span>${String(learned).padStart(2,'0')}</span><em><i style="width:${learned/38*100}%"></i></em><span>38</span></div></section>
+<div class="stats"><div class="stat rg"><div class="ring"><svg width="84" height="84" viewBox="0 0 104 104"><circle class="r0" cx="52" cy="52" r="44"/><circle class="r1" cx="52" cy="52" r="44" style="stroke-dashoffset:${off}"/></svg><div>${fmt(l.sec)}</div></div><span>сегодня из 15:00</span></div>
+<div class="stat"><b>${dl}</b><span>дней до Нового года</span></div><div class="stat"><b>${streak()}</b><span>дней подряд</span></div><div class="stat"><b>${due}</b><span>букв ждут повторения</span></div></div>`}
+const vAbc=()=>`<h2>Алфавит</h2><p class="legend">Зелёные — выучены, рыжие — в процессе, светлые — ещё впереди. Нажмите на букву.</p><div class="grid">${L.map((l,i)=>`<button class="tile ${i in S.p?(S.p[i].b>=3?'ok':'lr'):''}" style="--i:${i}" onclick="show(${i})"><span>${l[0]}</span><small>${l[1]}</small></button>`).join('')}</div>`;
+const vPrac=()=>`<h2>Практика</h2><div class="pr"><button onclick="start('free',['pic','snd','let','rd'])"><b>Микс</b>Все типы заданий по изученным буквам</button><button onclick="start('free',['pic'])"><b>Картинка → буква</b>С какой буквы начинается слово</button><button onclick="start('free',['rd'])"><b>Чтение слов</b>Прочитайте слово, найдите картинку</button></div>`;
+function card(i){const l=L[i],h=i==33?2:1,w=l[3];return `<div class="card"><div class="big">${l[0]}<small>${l[1]}</small></div><div class="snd">${l[2]}${l[2].includes('ʰ')?'<em>с придыханием</em>':''}</div><div class="wd"><span class="em">${l[5]}</span><b><u>${w.slice(0,h)}</u>${w.slice(h)}</b><span>${l[4]}</span></div>${i==33?'<p class="note">ւ не начинает слов, она пишется в сочетании ու [у]. Поэтому пример — слово на ու.</p>':''}${hasVoice()?`<button class="ghost" onclick="say('${l[3]}')">🔊 Слушать</button>`:''}</div>`}
+function show(i){const o=document.createElement('div');o.className='ov';o.innerHTML='<div>'+card(i)+'<p style="text-align:center;margin-top:14px"><button class="btn" id="cl">Закрыть</button></p></div>';o.onclick=e=>{if(e.target==o||e.target.id=='cl')o.remove()};document.body.append(o);$('#cl').focus()}
+const hasVoice=()=>window.speechSynthesis&&speechSynthesis.getVoices().some(v=>v.lang.toLowerCase().startsWith('hy'));
+function say(t){const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('hy'));if(!v)return;const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function pickT(i,allowed){const P=intro(),c=allowed.filter(t=>!(t=='pic'&&i==33)&&!(t=='rd'&&P.length<4));return c.length?c[Math.random()*c.length|0]:'snd'}
+function start(mode,types){const t=iso(),P=intro();let st=[];
+ if(mode=='day'){const due=sh(P.filter(i=>S.p[i].d<=t)).slice(0,10);st=due.map(i=>({k:'q',i,t:pickT(i,['pic','snd','let','rd'])}));
+  [...Array(38).keys()].filter(i=>!(i in S.p)).slice(0,Math.max(0,quota()-td().nd)).forEach(i=>st.push({k:'learn',i},{k:'q',i,t:i==33?'let':'pic'},{k:'q',i,t:'snd'}))}
+ else{if(!P.length)return toast('Сначала изучите буквы на экране «Сегодня»');st=Array.from({length:15},()=>{const i=P[Math.random()*P.length|0];return {k:'q',i,t:pickT(i,types)}})}
+ R={mode,types,st,n:0,ok:0,live:true,idx:0,mx:0};step()}
+function frame(h){$('#v').innerHTML=`<div class="sess"><div class="top"><button class="ghost" onclick="stop()">← Выйти</button><div class="bar"><i style="width:${R.idx/R.st.length*100}%"></i></div><span id="tm">${fmt(td().sec)} / 15:00</span></div>${h}</div>`}
+function step(){if(R.idx>=R.st.length)return fin();const s=R.st[R.idx];s.k=='learn'?frame(card(s.i)+`<p style="text-align:center;margin-top:18px"><button class="btn" id="nx" onclick="learned(${s.i})">Запомнил(а)</button></p>`):ask(s);const n=$('#nx');if(n)n.focus()}
+function learned(i){S.p[i]={b:0,d:addDays(iso(),1)};td().nd++;save();R.idx++;step()}
+function ask(s){const i=s.i,l=L[i],P=intro();let pool=P.filter(x=>x!=i);if(pool.length<3)pool=pool.concat([...Array(38).keys()].filter(x=>x!=i&&!pool.includes(x)));
+ const o=sh([i,...sh(pool).slice(0,3)]),c={pic:['С какой буквы начинается слово?',`<span class="em">${l[5]}</span><small>${l[4]}</small>`,x=>`<span class="af">${L[x][0]}</span>`],snd:['Как читается эта буква?',`${l[0]}${l[1]}`,x=>L[x][2]],let:['Какая это буква?',`<span class="snd">«${l[2]}»</span>`,x=>`<span class="af">${L[x][0]}</span>`],rd:['Что означает слово?',l[3],x=>`<span class="em">${L[x][5]}</span>`]}[s.t];
+ R.done=false;R.cur=s;frame(`<div class="q"><p>${c[0]}</p><div class="qb">${c[1]}</div><div class="opts">${o.map((x,k)=>`<button class="o" data-x="${x}" onclick="ans(${x})" title="${k+1}">${c[2](x)}</button>`).join('')}</div><div id="fb"></div></div>`)}
+function ans(x){if(R.done)return;R.done=true;const s=R.cur,i=s.i,ok=x==i,t=iso();R.n++;if(ok)R.ok++;const lg=td();lg.n=(lg.n||0)+1;if(ok)lg.k=(lg.k||0)+1;if(!ok&&i in S.p)S.p[i].e=(S.p[i].e||0)+1;
+ document.querySelectorAll('.o').forEach(b=>{b.disabled=true;if(+b.dataset.x==i)b.classList.add('ok');else if(+b.dataset.x==x)b.classList.add('bad')});
+ if(i in S.p&&!s.re){const p=S.p[i];if(ok){p.b=Math.min(5,p.b+1);p.d=addDays(t,INT[p.b])}else{p.b=0;p.d=t}}
+ if(!ok){R.st.splice(R.idx+4,0,{k:'q',i,re:1,t:s.t=='let'?'snd':'let'})}save();
+ const l=L[i],h=i==33?2:1;$('#fb').innerHTML=`<div class="fb"><p>${ok?'Верно!':'Почти.'} <b style="font:800 1.5rem var(--af)">${l[0]}${l[1]}</b> — «${l[2]}», ${l[5]} <b style="font-family:var(--af)"><u>${l[3].slice(0,h)}</u>${l[3].slice(h)}</b> — ${l[4]}</p><button class="btn" id="nx" onclick="R.idx++;step()">Дальше</button></div>`;$('#nx').focus()}
+function fin(){if(R.mode=='day'&&!R.mx){R.mx=1;const P=intro().sort((a,b)=>S.p[a].b-S.p[b].b).slice(0,8);if(P.length){P.forEach(i=>R.st.push({k:'q',i,t:pickT(i,['pic','snd','let','rd'])}));return step()}}
+ R.live=false;const sec=td().sec,rest=Math.max(0,GOAL-sec);frame(`<div class="q"><div class="qb">${R.n?Math.round(R.ok/R.n*100)+'%':'✓'}<small>${R.ok} из ${R.n} верно с первой попытки</small></div><p>${rest?`До нормы осталось ${Math.ceil(rest/60)} мин — продолжите практикой.`:'Норма на сегодня выполнена. До завтра!'}</p><p>${rest?'<button class="btn" onclick="start(\'free\',[\'pic\',\'snd\',\'let\',\'rd\'])">Ещё практика</button> ':''}<button class="ghost" onclick="go(\'today\')">На главную</button></p></div>`)}
+function stop(q){if(R)R.live=false;save();if(!q)go('today')}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),3500)}
+setInterval(()=>{if(R&&R.live&&document.hasFocus()){const l=td();l.sec++;if(l.sec==GOAL)toast('15 минут выполнено ✓');const e=$('#tm');if(e)e.textContent=fmt(l.sec)+' / 15:00';if(l.sec%5==0)save()}},1000);
+document.addEventListener('keydown',e=>{if(!R||!R.live)return;if(e.key>='1'&&e.key<='4'){const b=document.querySelectorAll('.o')[+e.key-1];if(b&&!b.disabled)b.click()}else if(e.key=='Enter'){const n=$('#nx');if(n&&document.activeElement!=n)n.click()}});
+function cfgSet(k,v){S.cfg[k]=v;save();if(k=='auto'&&window.api)api.auto(v)}
+function vProg(){const t=iso(),P=intro(),ls=Object.values(S.log),min=Math.round(ls.reduce((a,l)=>a+l.sec,0)/60),n=ls.reduce((a,l)=>a+(l.n||0),0),k=ls.reduce((a,l)=>a+(l.k||0),0),acc=n?Math.round(k/n*100)+'%':'—',
+ days=Array.from({length:14},(_,j)=>addDays(t,j-13)),c=[P.filter(i=>S.p[i].b<2).length,P.filter(i=>S.p[i].b==2||S.p[i].b==3).length,P.filter(i=>S.p[i].b>=4).length],c0=38-P.length,
+ hard=P.filter(i=>S.p[i].e).sort((a,b)=>S.p[b].e-S.p[a].e).slice(0,6),cf=S.cfg;
+ return `<h2>Прогресс</h2><div class="stats"><div class="stat"><b>${min}</b><span>минут всего</span></div><div class="stat"><b>${acc}</b><span>точность ответов</span></div><div class="stat"><b>${streak()}</b><span>дней подряд</span></div><div class="stat"><b>${c[2]}/38</b><span>знаю уверенно</span></div></div>
+<div class="panel"><h3>Последние 14 дней</h3><div class="bars">${days.map(d=>{const s=S.log[d]?.sec||0;return `<div class="bc"><i class="${s>=GOAL?'full':''}" style="height:${Math.max(3,Math.min(100,s/GOAL*100))}%"></i><span>${d.slice(8)}</span></div>`}).join('')}</div><p class="note">Жёлтый столбик — норма в 15 минут выполнена.</p></div>
+<div class="panel"><h3>Освоение букв</h3><div class="seg"><i style="flex:${c[2]};background:var(--y)"></i><i style="flex:${c[1]};background:var(--gold)"></i><i style="flex:${c[0]};background:var(--rd)"></i><i style="flex:${c0};background:#ffffff22"></i></div><p class="note">Знаю: ${c[2]}. Учу: ${c[1]}. Новые: ${c[0]}. Впереди: ${c0}.</p>${hard.length?`<h3>Чаще всего ошибки</h3><div class="hard">${hard.map(i=>`<span>${L[i][0]}<small>${S.p[i].e}</small></span>`).join('')}</div>`:''}</div>
+<div class="panel"><h3>Напоминания</h3><label><input type="checkbox" ${cf.on?'checked':''} onchange="cfgSet('on',this.checked)"> Присылать уведомления, пока норма не выполнена</label><label>Первое напоминание в <input type="time" value="${cf.time}" onchange="cfgSet('time',this.value)"></label><label><input type="checkbox" ${cf.auto?'checked':''} onchange="cfgSet('auto',this.checked)"> Запускать вместе с Windows (свернуто в трей)</label>
+<button class="ghost" onclick="window.api?api.test():toast('Уведомления работают в установленном приложении')">Проверить уведомление</button><p class="note" style="margin-top:12px">Повторы приходят ещё через 2 и 4 часа, если занятие не сделано. После выполнения нормы тишина до завтра.</p></div>`}
+if(window.api&&S.cfg.auto)api.auto(true);sync();
+go('today');
+</script></body></html>
